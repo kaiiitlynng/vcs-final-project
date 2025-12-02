@@ -6,6 +6,10 @@ Measures throughput, latency, GPU utilization, and memory usage.
 Supports CUDA (NVIDIA GPUs), MPS (Apple Silicon), and CPU devices.
 """
 
+import os
+# Disable tokenizer parallelism to avoid forking warnings
+os.environ['TOKENIZERS_PARALLELISM'] = 'false'
+
 import torch
 import json
 import argparse
@@ -415,6 +419,8 @@ def main():
             del model, processor
             if args.device == 'cuda':
                 torch.cuda.empty_cache()
+            elif args.device == 'mps':
+                torch.mps.empty_cache()
 
         except Exception as e:
             print(f"\n❌ Error benchmarking {model_name}: {e}")

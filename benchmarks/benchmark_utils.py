@@ -58,9 +58,12 @@ def benchmark_throughput(
     print(f"  Running benchmark ({num_iterations} iterations)...")
     if device == 'cuda':
         torch.cuda.synchronize()
+    elif device == 'mps':
+        torch.mps.synchronize()
 
     start_time = time.time()
     total_samples = 0
+    actual_iterations = 0
 
     with torch.no_grad():
         for i, batch in enumerate(tqdm(dataloader, total=num_iterations, desc="  Progress")):
@@ -78,19 +81,28 @@ def benchmark_throughput(
             _ = model(**inputs)
 
             total_samples += len(batch['image'])
+            actual_iterations += 1
 
     if device == 'cuda':
         torch.cuda.synchronize()
+    elif device == 'mps':
+        torch.mps.synchronize()
 
     end_time = time.time()
     duration = end_time - start_time
     throughput = total_samples / duration
 
+    # Warn if we didn't complete all requested iterations
+    if actual_iterations < num_iterations:
+        print(f"    ⚠ Note: Only {actual_iterations}/{num_iterations} iterations completed (dataloader exhausted)")
+
     return {
         'throughput_samples_per_sec': throughput,
         'duration_sec': duration,
         'total_samples': total_samples,
-        'avg_batch_time_ms': (duration / num_iterations) * 1000
+        'actual_iterations': actual_iterations,
+        'requested_iterations': num_iterations,
+        'avg_batch_time_ms': (duration / actual_iterations) * 1000 if actual_iterations > 0 else 0
     }
 
 
@@ -147,6 +159,8 @@ def benchmark_latency(
 
         if device == 'cuda':
             torch.cuda.synchronize()
+        elif device == 'mps':
+            torch.mps.synchronize()
 
         start = time.time()
 
@@ -155,6 +169,8 @@ def benchmark_latency(
 
         if device == 'cuda':
             torch.cuda.synchronize()
+        elif device == 'mps':
+            torch.mps.synchronize()
 
         end = time.time()
         latencies.append((end - start) * 1000)  # Convert to ms
@@ -350,8 +366,15 @@ def profile_model_components(
     )
     inputs = {k: v.to(device) for k, v in inputs.items()}
 
+    # Set profiler activities based on device
+    if device == 'cuda':
+        activities = [ProfilerActivity.CPU, ProfilerActivity.CUDA]
+    else:
+        # MPS and CPU both use CPU-only profiling
+        activities = [ProfilerActivity.CPU]
+
     with profile(
-        activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA] if device == 'cuda' else [ProfilerActivity.CPU],
+        activities=activities,
         record_shapes=True,
         profile_memory=True
     ) as prof:
