@@ -187,20 +187,28 @@ def measure_memory_footprint(
         model: The model to benchmark
         processor: Processor for preparing inputs
         sample_data: Sample data with 'image' and 'text' keys
-        device: Device to run on
+        device: Device to run on ('cuda', 'mps', or 'cpu')
 
     Returns:
         Dictionary containing memory metrics
     """
-    if device != 'cuda':
-        return {'error': 'Memory profiling only available for CUDA devices'}
+    if device not in ['cuda', 'mps']:
+        return {'error': f'Memory profiling only available for CUDA and MPS devices (got: {device})'}
 
     model = model.to(device)
-    torch.cuda.reset_peak_memory_stats()
-    torch.cuda.empty_cache()
+
+    # Reset and clear memory based on device
+    if device == 'cuda':
+        torch.cuda.reset_peak_memory_stats()
+        torch.cuda.empty_cache()
+    elif device == 'mps':
+        torch.mps.empty_cache()
 
     # Baseline memory (model only)
-    baseline_mem = torch.cuda.memory_allocated() / 1024**3  # GB
+    if device == 'cuda':
+        baseline_mem = torch.cuda.memory_allocated() / 1024**3  # GB
+    elif device == 'mps':
+        baseline_mem = torch.mps.current_allocated_memory() / 1024**3  # GB
 
     # Forward pass memory
     inputs = processor(
@@ -215,15 +223,22 @@ def measure_memory_footprint(
     with torch.no_grad():
         outputs = model(**inputs)
 
-    peak_mem = torch.cuda.max_memory_allocated() / 1024**3  # GB
-    current_mem = torch.cuda.memory_allocated() / 1024**3  # GB
+    # Get memory stats based on device
+    if device == 'cuda':
+        peak_mem = torch.cuda.max_memory_allocated() / 1024**3  # GB
+        current_mem = torch.cuda.memory_allocated() / 1024**3  # GB
+    elif device == 'mps':
+        # MPS doesn't have peak tracking, use current as approximation
+        current_mem = torch.mps.current_allocated_memory() / 1024**3  # GB
+        peak_mem = current_mem  # Approximation
 
     return {
         'baseline_gb': baseline_mem,
         'peak_gb': peak_mem,
         'current_gb': current_mem,
         'activation_gb': peak_mem - baseline_mem,
-        'input_size_gb': sum(v.element_size() * v.nelement() for v in inputs.values()) / 1024**3
+        'input_size_gb': sum(v.element_size() * v.nelement() for v in inputs.values()) / 1024**3,
+        'device': device
     }
 
 

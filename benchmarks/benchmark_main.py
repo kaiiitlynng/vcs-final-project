@@ -2,6 +2,8 @@
 """
 Main benchmark script for comparing CLIP and VeCLIP computational efficiency.
 Measures throughput, latency, GPU utilization, and memory usage.
+
+Supports CUDA (NVIDIA GPUs), MPS (Apple Silicon), and CPU devices.
 """
 
 import torch
@@ -45,7 +47,7 @@ class ModelBenchmarker:
             model: CLIP/VeCLIP model
             processor: Corresponding processor
             model_name: Name identifier for the model
-            device: Device to run on ('cuda' or 'cpu')
+            device: Device to run on ('cuda', 'mps', or 'cpu')
         """
         self.model = model.to(device).eval()
         self.processor = processor
@@ -61,8 +63,16 @@ class ModelBenchmarker:
         # Get model info
         self.results['model_info'] = count_parameters(model)
 
+        # Get GPU info (CUDA only - MPS doesn't have nvidia-ml)
         if device == 'cuda':
             self.results['gpu_info'] = get_gpu_info()
+        elif device == 'mps':
+            # Store basic MPS device info
+            self.results['gpu_info'] = {
+                'device_type': 'mps',
+                'device_name': 'Apple Metal (MPS)',
+                'pytorch_version': torch.version.__version__ if hasattr(torch, 'version') else torch.__version__
+            }
 
     def run_all_benchmarks(
         self,
@@ -87,6 +97,7 @@ class ModelBenchmarker:
         """
         print(f"\n{'='*70}")
         print(f"Benchmarking: {self.model_name}")
+        print(f"Device: {self.device}")
         print(f"{'='*70}\n")
 
         # 1. Latency benchmark (batch_size=1)
@@ -129,6 +140,8 @@ class ModelBenchmarker:
         self.results['benchmarks']['memory'] = {}
 
         for bs in batch_sizes:
+            print(f"\n  Testing batch size: {bs}")
+
             # Create batch
             batch_data = {
                 'image': [test_data[i % len(test_data)]['image'] for i in range(bs)],
@@ -144,8 +157,15 @@ class ModelBenchmarker:
 
             self.results['benchmarks']['memory'][str(bs)] = memory_result
 
-            if self.device == 'cuda':
-                print(f"  Batch size {bs}: Peak {memory_result['peak_gb']:.2f} GB")
+            if self.device in ['cuda', 'mps']:
+                if 'error' in memory_result:
+                    print(f"    ⚠ {memory_result['error']}")
+                else:
+                    print(f"    ✓ Peak memory: {memory_result['peak_gb']:.2f} GB")
+                    print(f"    ✓ Baseline memory: {memory_result['baseline_gb']:.2f} GB")
+                    print(f"    ✓ Activation memory: {memory_result['activation_gb']:.2f} GB")
+            else:
+                print(f"    ⚠ {memory_result.get('error', 'Skipped - GPU only')}")
 
         # 4. Component-level profiling (optional)
         if profile_components:
@@ -301,17 +321,41 @@ def main():
     parser.add_argument(
         '--device',
         type=str,
-        default='cuda' if torch.cuda.is_available() else 'cpu',
-        choices=['cuda', 'cpu'],
-        help='Device to run benchmarks on'
+        default='auto',
+        choices=['cuda', 'mps', 'cpu', 'auto'],
+        help='Device to run benchmarks on (auto will select best available)'
     )
 
     args = parser.parse_args()
 
-    # Validate device
-    if args.device == 'cuda' and not torch.cuda.is_available():
-        print("⚠ CUDA not available, falling back to CPU")
-        args.device = 'cpu'
+    # Auto-detect or validate device
+    print("\n" + "="*70)
+    print("DEVICE CONFIGURATION")
+    print("="*70 + "\n")
+
+    if args.device == 'auto':
+        if torch.cuda.is_available():
+            args.device = 'cuda'
+            print("✓ Auto-detected: CUDA")
+        elif hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
+            args.device = 'mps'
+            print("✓ Auto-detected: MPS (Apple Metal)")
+        else:
+            args.device = 'cpu'
+            print("⚠ Auto-detected: CPU (no GPU acceleration available)")
+    else:
+        # Validate manually specified device
+        if args.device == 'cuda' and not torch.cuda.is_available():
+            print("⚠ CUDA not available, falling back to CPU")
+            args.device = 'cpu'
+        elif args.device == 'mps':
+            if not (hasattr(torch.backends, 'mps') and torch.backends.mps.is_available()):
+                print("⚠ MPS not available, falling back to CPU")
+                args.device = 'cpu'
+            else:
+                print("✓ Using MPS (Apple Metal) acceleration")
+
+    print(f"\nSelected device: {args.device}")
 
     # Set model names
     if args.model_names:
