@@ -1,0 +1,128 @@
+/Users/kaitlynng/anaconda3/envs/veclip-arm64/lib/python3.9/site-packages/huggingface_hub/file_download.py:942: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/Users/kaitlynng/anaconda3/envs/veclip-arm64/lib/python3.9/site-packages/transformers/models/t5/tokenization_t5.py:163: FutureWarning: This tokenizer was incorrectly instantiated with a model max length of 512 which will be corrected in Transformers v5.
+For now, this behavior is kept to avoid breaking backwards compatibility when padding/encoding with `truncation is True`.
+- Be aware that you SHOULD NOT rely on t5-base automatically truncating your input to 512 when padding/encoding.
+- If you want to encode/pad to sequences longer than 512 you can either instantiate this tokenizer with `model_max_length` or pass `max_length` when encoding/padding.
+- To avoid this warning, please instantiate this tokenizer with `model_max_length` set to your preferred value.
+  warnings.warn(
+2025-12-04 16:54:14.320828: I metal_plugin/src/device/metal_device.cc:1154] Metal device set to: Apple M3
+2025-12-04 16:54:14.321179: I metal_plugin/src/device/metal_device.cc:296] systemMemory: 8.00 GB
+2025-12-04 16:54:14.321249: I metal_plugin/src/device/metal_device.cc:313] maxCacheSize: 2.67 GB
+2025-12-04 16:54:14.321448: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:306] Could not identify NUMA node of platform GPU ID 0, defaulting to 0. Your kernel may not have been built with NUMA support.
+2025-12-04 16:54:14.322059: I tensorflow/core/common_runtime/pluggable_device/pluggable_device_factory.cc:272] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 0 MB memory) -> physical PluggableDevice (device: 0, name: METAL, pci bus id: <undefined>)
+
+======================================================================
+DEVICE CONFIGURATION
+======================================================================
+
+✓ Using MPS (Apple Metal) acceleration
+
+Selected device: mps
+
+======================================================================
+PREPARING TEST DATA
+======================================================================
+
+Loading COCO dataset (100 samples from train split)...
+✓ Loaded 100 COCO samples
+
+Dataset statistics:
+  num_samples: 100
+  avg_text_length_words: 5.08
+  min_text_length_words: 5
+  max_text_length_words: 6
+  std_text_length_words: 0.2712931993250107
+  common_image_sizes: [(612, 612), (448, 336), (416, 640), (640, 573), (638, 640), (640, 536), (640, 478), (640, 484), (600, 500), (640, 481), (640, 426), (565, 640), (446, 640), (500, 495), (512, 640), (481, 640), (640, 389), (360, 640), (591, 640), (500, 333), (640, 218), (600, 600), (428, 640), (640, 416), (426, 640), (516, 640), (640, 480), (640, 425), (480, 640), (640, 428), (640, 611), (333, 500), (500, 375), (640, 327), (381, 500), (500, 332), (640, 580), (640, 226), (640, 406), (427, 640), (640, 427), (640, 360), (640, 424), (640, 491), (640, 488), (500, 374), (500, 313), (359, 640)]
+Loading VECLIP model from: ml-veclip/checkpoints/veclip_b16_100m
+  Using crop size: 224
+  Loading T5 tokenizer...
+  ✓ T5 tokenizer loaded
+  Loading VeCLIP model...
+  ✓ VeCLIP model loaded
+✓ VeCLIP model and processor loaded successfully
+
+======================================================================
+Benchmarking: veclip-b16-100m
+Device: mps
+======================================================================
+
+📊 [1/4] Running latency benchmark (batch_size=1)...
+  Measuring latency:   0%|          | 0/100 [00:00<?, ?it/s]  Measuring latency:   2%|▏         | 2/100 [00:00<00:10,  9.64it/s]  Measuring latency:   3%|▎         | 3/100 [00:00<00:09,  9.71it/s]  Measuring latency:   5%|▌         | 5/100 [00:00<00:09,  9.98it/s]  Measuring latency:   6%|▌         | 6/100 [00:00<00:09,  9.66it/s]  Measuring latency:   7%|▋         | 7/100 [00:00<00:10,  8.75it/s]  Measuring latency:   8%|▊         | 8/100 [00:00<00:10,  8.51it/s]  Measuring latency:   9%|▉         | 9/100 [00:01<00:11,  8.05it/s]  Measuring latency:  11%|█         | 11/100 [00:01<00:09,  8.92it/s]  Measuring latency:  12%|█▏        | 12/100 [00:01<00:09,  8.94it/s]  Measuring latency:  13%|█▎        | 13/100 [00:01<00:09,  8.86it/s]  Measuring latency:  15%|█▌        | 15/100 [00:01<00:09,  8.75it/s]  Measuring latency:  17%|█▋        | 17/100 [00:01<00:08,  9.44it/s]  Measuring latency:  18%|█▊        | 18/100 [00:01<00:08,  9.54it/s]  Measuring latency:  19%|█▉        | 19/100 [00:02<00:08,  9.62it/s]  Measuring latency:  20%|██        | 20/100 [00:02<00:08,  9.60it/s]  Measuring latency:  22%|██▏       | 22/100 [00:02<00:07,  9.83it/s]  Measuring latency:  24%|██▍       | 24/100 [00:02<00:07, 10.17it/s]  Measuring latency:  26%|██▌       | 26/100 [00:02<00:07,  9.95it/s]  Measuring latency:  28%|██▊       | 28/100 [00:02<00:07,  9.94it/s]  Measuring latency:  29%|██▉       | 29/100 [00:03<00:07,  9.64it/s]  Measuring latency:  31%|███       | 31/100 [00:03<00:06, 10.02it/s]  Measuring latency:  32%|███▏      | 32/100 [00:03<00:06,  9.91it/s]  Measuring latency:  33%|███▎      | 33/100 [00:03<00:06,  9.89it/s]  Measuring latency:  35%|███▌      | 35/100 [00:03<00:06, 10.15it/s]  Measuring latency:  37%|███▋      | 37/100 [00:03<00:06,  9.40it/s]  Measuring latency:  39%|███▉      | 39/100 [00:04<00:06,  9.81it/s]  Measuring latency:  40%|████      | 40/100 [00:04<00:06,  9.82it/s]  Measuring latency:  42%|████▏     | 42/100 [00:04<00:05, 10.07it/s]  Measuring latency:  44%|████▍     | 44/100 [00:04<00:05, 10.32it/s]  Measuring latency:  46%|████▌     | 46/100 [00:04<00:05, 10.00it/s]  Measuring latency:  48%|████▊     | 48/100 [00:04<00:05, 10.17it/s]  Measuring latency:  50%|█████     | 50/100 [00:05<00:04, 10.21it/s]  Measuring latency:  52%|█████▏    | 52/100 [00:05<00:04, 10.38it/s]  Measuring latency:  54%|█████▍    | 54/100 [00:05<00:04, 10.45it/s]  Measuring latency:  56%|█████▌    | 56/100 [00:05<00:04,  9.84it/s]  Measuring latency:  58%|█████▊    | 58/100 [00:05<00:04, 10.02it/s]  Measuring latency:  60%|██████    | 60/100 [00:06<00:03, 10.09it/s]  Measuring latency:  62%|██████▏   | 62/100 [00:06<00:03, 10.27it/s]  Measuring latency:  64%|██████▍   | 64/100 [00:06<00:03, 10.36it/s]  Measuring latency:  66%|██████▌   | 66/100 [00:06<00:03, 10.26it/s]  Measuring latency:  68%|██████▊   | 68/100 [00:06<00:03, 10.31it/s]  Measuring latency:  70%|███████   | 70/100 [00:07<00:02, 10.38it/s]  Measuring latency:  72%|███████▏  | 72/100 [00:07<00:02, 10.15it/s]  Measuring latency:  74%|███████▍  | 74/100 [00:07<00:02,  9.65it/s]  Measuring latency:  75%|███████▌  | 75/100 [00:08<00:06,  4.04it/s]  Measuring latency:  76%|███████▌  | 76/100 [00:08<00:05,  4.19it/s]  Measuring latency:  77%|███████▋  | 77/100 [00:08<00:05,  4.13it/s]  Measuring latency:  78%|███████▊  | 78/100 [00:09<00:04,  4.81it/s]  Measuring latency:  79%|███████▉  | 79/100 [00:09<00:03,  5.42it/s]  Measuring latency:  80%|████████  | 80/100 [00:09<00:04,  4.99it/s]  Measuring latency:  81%|████████  | 81/100 [00:09<00:03,  5.71it/s]  Measuring latency:  83%|████████▎ | 83/100 [00:09<00:02,  6.52it/s]  Measuring latency:  84%|████████▍ | 84/100 [00:09<00:02,  6.73it/s]  Measuring latency:  85%|████████▌ | 85/100 [00:09<00:02,  7.25it/s]  Measuring latency:  87%|████████▋ | 87/100 [00:10<00:01,  8.00it/s]  Measuring latency:  88%|████████▊ | 88/100 [00:10<00:01,  7.75it/s]  Measuring latency:  90%|█████████ | 90/100 [00:10<00:01,  8.14it/s]  Measuring latency:  91%|█████████ | 91/100 [00:10<00:01,  8.42it/s]  Measuring latency:  92%|█████████▏| 92/100 [00:10<00:01,  7.13it/s]  Measuring latency:  93%|█████████▎| 93/100 [00:10<00:00,  7.68it/s]  Measuring latency:  94%|█████████▍| 94/100 [00:11<00:00,  8.14it/s]  Measuring latency:  95%|█████████▌| 95/100 [00:11<00:00,  8.07it/s]  Measuring latency:  97%|█████████▋| 97/100 [00:11<00:00,  8.77it/s]  Measuring latency:  98%|█████████▊| 98/100 [00:11<00:00,  8.67it/s]  Measuring latency:  99%|█████████▉| 99/100 [00:11<00:00,  8.37it/s]  Measuring latency: 100%|██████████| 100/100 [00:11<00:00,  8.24it/s]  Measuring latency: 100%|██████████| 100/100 [00:11<00:00,  8.48it/s]
+  ✓ Mean latency: 81.48 ms
+
+📊 [2/4] Running throughput benchmarks...
+
+  Testing batch size: 1
+  Warming up (10 iterations)...
+  Running benchmark (20 iterations)...
+  Progress:   0%|          | 0/20 [00:00<?, ?it/s]  Progress:   5%|▌         | 1/20 [00:28<09:01, 28.50s/it]  Progress:  10%|█         | 2/20 [00:28<03:34, 11.93s/it]  Progress:  15%|█▌        | 3/20 [00:28<01:51,  6.54s/it]  Progress:  20%|██        | 4/20 [00:29<01:04,  4.01s/it]  Progress:  25%|██▌       | 5/20 [00:29<00:39,  2.62s/it]  Progress:  30%|███       | 6/20 [00:29<00:24,  1.77s/it]  Progress:  35%|███▌      | 7/20 [00:29<00:16,  1.24s/it]  Progress:  40%|████      | 8/20 [00:29<00:10,  1.13it/s]  Progress:  45%|████▌     | 9/20 [00:29<00:07,  1.56it/s]  Progress:  50%|█████     | 10/20 [00:29<00:04,  2.03it/s]  Progress:  55%|█████▌    | 11/20 [00:30<00:03,  2.59it/s]  Progress:  65%|██████▌   | 13/20 [00:30<00:01,  3.90it/s]  Progress:  70%|███████   | 14/20 [00:30<00:01,  4.52it/s]  Progress:  80%|████████  | 16/20 [00:30<00:00,  5.90it/s]  Progress:  85%|████████▌ | 17/20 [00:30<00:00,  6.26it/s]  Progress:  95%|█████████▌| 19/20 [00:30<00:00,  7.37it/s]  Progress: 100%|██████████| 20/20 [00:31<00:00,  7.44it/s]  Progress: 100%|██████████| 20/20 [00:32<00:00,  1.63s/it]
+  ✓ Throughput: 0.61 samples/sec
+
+  Testing batch size: 8
+  Warming up (10 iterations)...
+  Running benchmark (20 iterations)...
+  Progress:   0%|          | 0/20 [00:00<?, ?it/s]  Progress:   5%|▌         | 1/20 [05:25<1:43:13, 325.95s/it]  Progress:  10%|█         | 2/20 [05:26<40:22, 134.61s/it]    Progress:  15%|█▌        | 3/20 [05:27<20:50, 73.56s/it]   Progress:  20%|██        | 4/20 [05:28<11:55, 44.73s/it]  Progress:  25%|██▌       | 5/20 [05:28<07:11, 28.78s/it]  Progress:  30%|███       | 6/20 [05:29<04:28, 19.20s/it]  Progress:  35%|███▌      | 7/20 [05:29<02:50, 13.10s/it]  Progress:  40%|████      | 8/20 [05:30<01:48,  9.07s/it]  Progress:  45%|████▌     | 9/20 [05:30<01:10,  6.39s/it]  Progress:  50%|█████     | 10/20 [05:31<00:46,  4.61s/it]  Progress:  55%|█████▌    | 11/20 [05:31<00:30,  3.38s/it]  Progress:  60%|██████    | 12/20 [05:32<00:20,  2.50s/it]  Progress:  65%|██████▌   | 13/20 [05:34<00:16,  2.30s/it]  Progress:  65%|██████▌   | 13/20 [05:35<03:00, 25.82s/it]
+    ⚠ Note: Only 13/20 iterations completed (dataloader exhausted)
+  ✓ Throughput: 0.30 samples/sec
+
+  Testing batch size: 16
+  Warming up (10 iterations)...
+  Running benchmark (20 iterations)...
+  Progress:   0%|          | 0/20 [00:00<?, ?it/s]  Progress:   5%|▌         | 1/20 [00:30<09:38, 30.44s/it]  Progress:  10%|█         | 2/20 [00:31<03:55, 13.10s/it]  Progress:  15%|█▌        | 3/20 [00:32<02:08,  7.53s/it]  Progress:  20%|██        | 4/20 [00:33<01:18,  4.92s/it]  Progress:  25%|██▌       | 5/20 [00:34<00:52,  3.48s/it]  Progress:  30%|███       | 6/20 [00:35<00:36,  2.59s/it]  Progress:  35%|███▌      | 7/20 [00:35<00:23,  1.84s/it]  Progress:  35%|███▌      | 7/20 [00:36<01:08,  5.24s/it]
+    ⚠ Note: Only 7/20 iterations completed (dataloader exhausted)
+  ✓ Throughput: 2.72 samples/sec
+
+  Testing batch size: 32
+  Warming up (10 iterations)...
+  Running benchmark (20 iterations)...
+  Progress:   0%|          | 0/20 [00:00<?, ?it/s]  Progress:   5%|▌         | 1/20 [00:53<16:55, 53.44s/it]  Progress:  10%|█         | 2/20 [00:56<07:11, 23.97s/it]  Progress:  15%|█▌        | 3/20 [01:00<04:06, 14.52s/it]  Progress:  20%|██        | 4/20 [01:00<02:22,  8.92s/it]  Progress:  20%|██        | 4/20 [01:02<04:09, 15.62s/it]
+STAGE:2025-12-04 17:14:36 38127:3145556 ActivityProfilerController.cpp:314] Completed Stage: Warm Up
+STAGE:2025-12-04 17:14:36 38127:3145556 ActivityProfilerController.cpp:320] Completed Stage: Collection
+STAGE:2025-12-04 17:14:36 38127:3145556 ActivityProfilerController.cpp:324] Completed Stage: Post Processing
+    ⚠ Note: Only 4/20 iterations completed (dataloader exhausted)
+  ✓ Throughput: 1.60 samples/sec
+
+📊 [3/4] Running memory profiling...
+
+  Testing batch size: 1
+    ✓ Peak memory: 0.53 GB
+    ✓ Baseline memory: 0.52 GB
+    ✓ Activation memory: 0.00 GB
+
+  Testing batch size: 8
+    ✓ Peak memory: 0.53 GB
+    ✓ Baseline memory: 0.52 GB
+    ✓ Activation memory: 0.01 GB
+
+  Testing batch size: 16
+    ✓ Peak memory: 0.54 GB
+    ✓ Baseline memory: 0.52 GB
+    ✓ Activation memory: 0.02 GB
+
+  Testing batch size: 32
+    ✓ Peak memory: 0.56 GB
+    ✓ Baseline memory: 0.52 GB
+    ✓ Activation memory: 0.04 GB
+
+📊 [4/4] Running component-level profiling...
+  ✓ Profiled 62 components
+
+======================================================================
+✅ Benchmark complete for veclip-b16-100m
+======================================================================
+
+💾 Results saved to: benchmarks/results/phase1_base/veclip-b16-100m_20251204_171436.json
+
+======================================================================
+✅ ALL BENCHMARKS COMPLETED!
+======================================================================
+
+📁 Results saved to: benchmarks/results/phase1_base
+📁 Combined results: benchmarks/results/phase1_base/combined_results.json
+
+💡 Next steps:
+   1. Analyze results: python analyze_results.py --input benchmarks/results/phase1_base
+   2. View individual JSON files for detailed metrics
+   3. Compare models using the analysis script
+

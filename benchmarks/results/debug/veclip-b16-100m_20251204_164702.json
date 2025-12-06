@@ -1,0 +1,434 @@
+{
+  "model_name": "veclip-b16-100m",
+  "device": "mps",
+  "timestamp": "2025-12-04T16:45:32.388449",
+  "benchmarks": {
+    "latency": {
+      "mean_ms": 181.94313049316406,
+      "std_ms": 109.63749217845188,
+      "min_ms": 60.46605110168457,
+      "max_ms": 364.43018913269043,
+      "median_ms": 126.86598300933838,
+      "p50_ms": 126.86598300933838,
+      "p95_ms": 351.0165691375732,
+      "p99_ms": 361.747465133667,
+      "raw_latencies": [
+        133.09311866760254,
+        334.6221446990967,
+        72.45588302612305,
+        302.57368087768555,
+        120.63884735107422,
+        114.07899856567383,
+        364.43018913269043,
+        86.25316619873047,
+        230.8192253112793,
+        60.46605110168457
+      ]
+    },
+    "throughput": {
+      "1": {
+        "throughput_samples_per_sec": 0.3720535972043538,
+        "duration_sec": 26.877847909927368,
+        "total_samples": 10,
+        "actual_iterations": 10,
+        "requested_iterations": 100,
+        "avg_batch_time_ms": 2687.784790992737
+      }
+    },
+    "memory": {
+      "1": {
+        "baseline_gb": 0.5243709087371826,
+        "peak_gb": 0.5272078514099121,
+        "current_gb": 0.5272078514099121,
+        "activation_gb": 0.002836942672729492,
+        "input_size_gb": 0.0005608648061752319,
+        "device": "mps"
+      }
+    },
+    "component_profiling": {
+      "aten::conv2d": {
+        "cpu_time_ms": 0.667,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.014,
+        "self_cuda_time_ms": 0
+      },
+      "aten::convolution": {
+        "cpu_time_ms": 0.653,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.023,
+        "self_cuda_time_ms": 0
+      },
+      "aten::_convolution": {
+        "cpu_time_ms": 0.63,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.025,
+        "self_cuda_time_ms": 0
+      },
+      "aten::_mps_convolution": {
+        "cpu_time_ms": 0.605,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.584,
+        "self_cuda_time_ms": 0
+      },
+      "aten::empty": {
+        "cpu_time_ms": 0.949,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.949,
+        "self_cuda_time_ms": 0
+      },
+      "aten::flatten": {
+        "cpu_time_ms": 0.028,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.02,
+        "self_cuda_time_ms": 0
+      },
+      "aten::view": {
+        "cpu_time_ms": 0.62,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.62,
+        "self_cuda_time_ms": 0
+      },
+      "aten::transpose": {
+        "cpu_time_ms": 1.102,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.885,
+        "self_cuda_time_ms": 0
+      },
+      "aten::as_strided": {
+        "cpu_time_ms": 0.762,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.762,
+        "self_cuda_time_ms": 0
+      },
+      "aten::expand": {
+        "cpu_time_ms": 0.051,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.045,
+        "self_cuda_time_ms": 0
+      },
+      "aten::cat": {
+        "cpu_time_ms": 0.278,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.276,
+        "self_cuda_time_ms": 0
+      },
+      "aten::embedding": {
+        "cpu_time_ms": 0.455,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.033,
+        "self_cuda_time_ms": 0
+      },
+      "aten::reshape": {
+        "cpu_time_ms": 1.183,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.427,
+        "self_cuda_time_ms": 0
+      },
+      "aten::index_select": {
+        "cpu_time_ms": 0.416,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.41,
+        "self_cuda_time_ms": 0
+      },
+      "aten::add": {
+        "cpu_time_ms": 8.882,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 8.878,
+        "self_cuda_time_ms": 0
+      },
+      "aten::layer_norm": {
+        "cpu_time_ms": 20.455,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.493,
+        "self_cuda_time_ms": 0
+      },
+      "aten::native_layer_norm": {
+        "cpu_time_ms": 19.962,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 1.515,
+        "self_cuda_time_ms": 0
+      },
+      "aten::native_batch_norm": {
+        "cpu_time_ms": 12.346,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 11.848,
+        "self_cuda_time_ms": 0
+      },
+      "aten::addcmul": {
+        "cpu_time_ms": 5.8,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 5.8,
+        "self_cuda_time_ms": 0
+      },
+      "aten::linear": {
+        "cpu_time_ms": 17.934,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 17.698,
+        "self_cuda_time_ms": 0
+      },
+      "[memory]": {
+        "cpu_time_ms": 0.0,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.0,
+        "self_cuda_time_ms": 0
+      },
+      "aten::mul": {
+        "cpu_time_ms": 7.646,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 7.525,
+        "self_cuda_time_ms": 0
+      },
+      "aten::item": {
+        "cpu_time_ms": 0.487,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.124,
+        "self_cuda_time_ms": 0
+      },
+      "aten::_local_scalar_dense": {
+        "cpu_time_ms": 0.363,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.352,
+        "self_cuda_time_ms": 0
+      },
+      "aten::contiguous": {
+        "cpu_time_ms": 1.942,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.208,
+        "self_cuda_time_ms": 0
+      },
+      "aten::clone": {
+        "cpu_time_ms": 2.51,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 1.059,
+        "self_cuda_time_ms": 0
+      },
+      "aten::empty_like": {
+        "cpu_time_ms": 0.39,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.254,
+        "self_cuda_time_ms": 0
+      },
+      "aten::copy_": {
+        "cpu_time_ms": 8.177,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 8.168,
+        "self_cuda_time_ms": 0
+      },
+      "aten::bmm": {
+        "cpu_time_ms": 5.06,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 5.035,
+        "self_cuda_time_ms": 0
+      },
+      "aten::softmax": {
+        "cpu_time_ms": 4.821,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.126,
+        "self_cuda_time_ms": 0
+      },
+      "aten::_softmax": {
+        "cpu_time_ms": 4.695,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 4.695,
+        "self_cuda_time_ms": 0
+      },
+      "aten::dropout": {
+        "cpu_time_ms": 0.014,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.014,
+        "self_cuda_time_ms": 0
+      },
+      "aten::_unsafe_view": {
+        "cpu_time_ms": 0.06,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.06,
+        "self_cuda_time_ms": 0
+      },
+      "aten::sigmoid": {
+        "cpu_time_ms": 2.652,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 2.65,
+        "self_cuda_time_ms": 0
+      },
+      "aten::is_same_size": {
+        "cpu_time_ms": 0.002,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.002,
+        "self_cuda_time_ms": 0
+      },
+      "aten::slice": {
+        "cpu_time_ms": 0.059,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.053,
+        "self_cuda_time_ms": 0
+      },
+      "aten::select": {
+        "cpu_time_ms": 0.01,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.01,
+        "self_cuda_time_ms": 0
+      },
+      "aten::to": {
+        "cpu_time_ms": 7.105,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.015,
+        "self_cuda_time_ms": 0
+      },
+      "aten::_to_copy": {
+        "cpu_time_ms": 7.09,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.039,
+        "self_cuda_time_ms": 0
+      },
+      "aten::empty_strided": {
+        "cpu_time_ms": 0.028,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.028,
+        "self_cuda_time_ms": 0
+      },
+      "aten::expand_as": {
+        "cpu_time_ms": 0.009,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.003,
+        "self_cuda_time_ms": 0
+      },
+      "aten::lift_fresh": {
+        "cpu_time_ms": 0.0,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.0,
+        "self_cuda_time_ms": 0
+      },
+      "aten::detach_": {
+        "cpu_time_ms": 0.003,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.002,
+        "self_cuda_time_ms": 0
+      },
+      "detach_": {
+        "cpu_time_ms": 0.001,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.001,
+        "self_cuda_time_ms": 0
+      },
+      "aten::full": {
+        "cpu_time_ms": 0.314,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.031,
+        "self_cuda_time_ms": 0
+      },
+      "aten::fill_": {
+        "cpu_time_ms": 0.277,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.277,
+        "self_cuda_time_ms": 0
+      },
+      "aten::arange": {
+        "cpu_time_ms": 0.801,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.515,
+        "self_cuda_time_ms": 0
+      },
+      "aten::resize_": {
+        "cpu_time_ms": 0.005,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.005,
+        "self_cuda_time_ms": 0
+      },
+      "aten::lt": {
+        "cpu_time_ms": 0.104,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.104,
+        "self_cuda_time_ms": 0
+      },
+      "aten::masked_fill_": {
+        "cpu_time_ms": 0.272,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.272,
+        "self_cuda_time_ms": 0
+      },
+      "aten::unsqueeze": {
+        "cpu_time_ms": 0.568,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.037,
+        "self_cuda_time_ms": 0
+      },
+      "aten::rsub": {
+        "cpu_time_ms": 0.157,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.027,
+        "self_cuda_time_ms": 0
+      },
+      "aten::sub": {
+        "cpu_time_ms": 0.13,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.128,
+        "self_cuda_time_ms": 0
+      },
+      "aten::masked_fill": {
+        "cpu_time_ms": 0.185,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.013,
+        "self_cuda_time_ms": 0
+      },
+      "aten::argmax": {
+        "cpu_time_ms": 0.174,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.174,
+        "self_cuda_time_ms": 0
+      },
+      "aten::index": {
+        "cpu_time_ms": 0.127,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.122,
+        "self_cuda_time_ms": 0
+      },
+      "aten::norm": {
+        "cpu_time_ms": 0.193,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.193,
+        "self_cuda_time_ms": 0
+      },
+      "aten::div": {
+        "cpu_time_ms": 0.201,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.201,
+        "self_cuda_time_ms": 0
+      },
+      "aten::exp": {
+        "cpu_time_ms": 0.073,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.073,
+        "self_cuda_time_ms": 0
+      },
+      "aten::t": {
+        "cpu_time_ms": 0.039,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.011,
+        "self_cuda_time_ms": 0
+      },
+      "aten::matmul": {
+        "cpu_time_ms": 0.119,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.005,
+        "self_cuda_time_ms": 0
+      },
+      "aten::mm": {
+        "cpu_time_ms": 0.114,
+        "cuda_time_ms": 0,
+        "self_cpu_time_ms": 0.114,
+        "self_cuda_time_ms": 0
+      }
+    }
+  },
+  "model_info": {
+    "total_parameters": 140759041,
+    "trainable_parameters": 140759041,
+    "total_parameters_millions": 140.759041,
+    "trainable_parameters_millions": 140.759041
+  },
+  "gpu_info": {
+    "device_type": "mps",
+    "device_name": "Apple Metal (MPS)",
+    "pytorch_version": "2.2.0"
+  }
+}

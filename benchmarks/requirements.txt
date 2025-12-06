@@ -9,7 +9,7 @@ open-clip-torch>=2.20.0
 
 # Dataset handling
 datasets>=2.14.0
-Pillow>=9.5.0
+Pillow>=9.5.0   
 
 # GPU monitoring and profiling
 nvidia-ml-py3>=7.352.0
