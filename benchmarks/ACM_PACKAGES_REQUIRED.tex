@@ -1,0 +1,14 @@
+% Required packages for the combined latency table (ACM format compatible)
+% Add these to your document preamble:
+
+\usepackage{booktabs}  % For professional table formatting (toprule, midrule, bottomrule, cmidrule)
+\usepackage{multirow}  % For multirow cells to group model sizes and datasets
+\usepackage{tabularx}   % For tables that expand to full width without scaling height
+
+% The table uses:
+% - table* environment for two-column spanning tables (ACM format)
+% - tabularx environment with \textwidth to expand table width without changing height
+% - Column specification: {lllXcc} where X expands to fill available width
+% - booktabs commands: \toprule, \midrule, \cmidrule, \bottomrule
+% - multirow package: \multirow{16}{*}{Base} and \multirow{4}{*}{Dataset}
+

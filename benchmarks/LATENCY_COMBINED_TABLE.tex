@@ -1,0 +1,48 @@
+\begin{table*}
+\centering
+\caption{Performance comparison for CLIP and VeCLIP models across base and large architectures. Latency (ms) measured at batch size 1. Throughput (samples/sec) and Memory (GB) measured at batch size 16.}
+\label{tab:performance-combined}
+\small
+\begin{tabularx}{\textwidth}{lllcccc}
+\toprule
+\textbf{Dataset} & \textbf{Metric Type} & \textbf{Metric} & \textbf{Base CLIP} & \textbf{Base VeCLIP} & \textbf{Large CLIP} & \textbf{Large VeCLIP} \\
+\midrule
+\multirow{12}{*}{Synthetic} & \multirow{4}{*}{Latency (ms)} & Mean & 86.17 & 97.64 & 107.09 & 112.89 \\
+ &  & Median & 78.50 & 78.55 & 106.92 & 112.57 \\
+ &  & P95 & 129.26 & 204.07 & 107.89 & 115.97 \\
+ &  & P99 & 206.21 & 354.82 & 109.07 & 120.46 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 10.57 & 9.40 & 9.34 & 8.18 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\midrule
+\multirow{12}{*}{Flickr30k} & \multirow{4}{*}{Latency (ms)} & Mean & 109.88 & 73.09 & 399.79 & 2751.11 \\
+ &  & Median & 88.41 & 68.33 & 394.23 & 435.38 \\
+ &  & P95 & 227.34 & 96.92 & 445.32 & 10219.75 \\
+ &  & P99 & 364.19 & 155.83 & 509.76 & 13887.49 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 9.54 & 11.66 & 1.43 & 3.81 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\midrule
+\multirow{12}{*}{ImageNet} & \multirow{4}{*}{Latency (ms)} & Mean & 105.21 & 89.40 & 463.53 & 713.32 \\
+ &  & Median & 82.11 & 72.83 & 457.32 & 650.89 \\
+ &  & P95 & 222.58 & 163.19 & 572.92 & 1374.70 \\
+ &  & P99 & 393.29 & 300.80 & 855.23 & 5209.94 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 10.49 & 9.42 & 1.70 & 3.28 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\midrule
+\multirow{12}{*}{COCO} & \multirow{4}{*}{Latency (ms)} & Mean & 85.00 & 87.82 & 109.54 & 433.45 \\
+ &  & Median & 74.01 & 72.24 & 107.06 & 108.13 \\
+ &  & P95 & 147.30 & 172.42 & 120.15 & 118.36 \\
+ &  & P99 & 230.33 & 288.22 & 135.29 & 352.90 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 5.41 & 6.09 & 6.50 & 2.38 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+

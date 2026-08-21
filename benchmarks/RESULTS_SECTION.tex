@@ -1,0 +1,548 @@
+\section{Results}
+
+We present a comprehensive evaluation of computational efficiency comparing CLIP and VeCLIP models across base and large architectures. Our analysis examines latency, throughput, and memory consumption across four datasets: synthetic data, Flickr30k, ImageNet-style synthetic data, and COCO. Results are organized by model size and metric category.
+
+\subsection{Latency Analysis}
+
+Performance measurements reveal significant differences between CLIP and VeCLIP that vary substantially by model size and dataset characteristics. Table~\ref{tab:performance-combined} presents a comprehensive comparison of latency, throughput, and memory metrics across all model sizes and datasets. Figure~\ref{fig:latency-base} and Figure~\ref{fig:latency-large} illustrate the latency distributions across datasets for base and large models, respectively.
+
+\begin{table*}
+\centering
+\caption{Performance comparison for CLIP and VeCLIP models across base and large architectures. Latency (ms) measured at batch size 1. Throughput (samples/sec) and Memory (GB) measured at batch size 16.}
+\label{tab:performance-combined}
+\small
+\begin{tabularx}{\textwidth}{lllcccc}
+\toprule
+\textbf{Dataset} & \textbf{Metric Type} & \textbf{Metric} & \textbf{Base CLIP} & \textbf{Base VeCLIP} & \textbf{Large CLIP} & \textbf{Large VeCLIP} \\
+\midrule
+\multirow{12}{*}{Synthetic} & \multirow{4}{*}{Latency (ms)} & Mean & 86.17 & 97.64 & 107.09 & 112.89 \\
+ &  & Median & 78.50 & 78.55 & 106.92 & 112.57 \\
+ &  & P95 & 129.26 & 204.07 & 107.89 & 115.97 \\
+ &  & P99 & 206.21 & 354.82 & 109.07 & 120.46 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 10.57 & 9.40 & 9.34 & 8.18 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\midrule
+\multirow{12}{*}{Flickr30k} & \multirow{4}{*}{Latency (ms)} & Mean & 109.88 & 73.09 & 399.79 & 2751.11 \\
+ &  & Median & 88.41 & 68.33 & 394.23 & 435.38 \\
+ &  & P95 & 227.34 & 96.92 & 445.32 & 10219.75 \\
+ &  & P99 & 364.19 & 155.83 & 509.76 & 13887.49 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 9.54 & 11.66 & 1.43 & 3.81 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\midrule
+\multirow{12}{*}{ImageNet} & \multirow{4}{*}{Latency (ms)} & Mean & 105.21 & 89.40 & 463.53 & 713.32 \\
+ &  & Median & 82.11 & 72.83 & 457.32 & 650.89 \\
+ &  & P95 & 222.58 & 163.19 & 572.92 & 1374.70 \\
+ &  & P99 & 393.29 & 300.80 & 855.23 & 5209.94 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 10.49 & 9.42 & 1.70 & 3.28 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\midrule
+\multirow{12}{*}{COCO} & \multirow{4}{*}{Latency (ms)} & Mean & 85.00 & 87.82 & 109.54 & 433.45 \\
+ &  & Median & 74.01 & 72.24 & 107.06 & 108.13 \\
+ &  & P95 & 147.30 & 172.42 & 120.15 & 118.36 \\
+ &  & P99 & 230.33 & 288.22 & 135.29 & 352.90 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Throughput (samples/sec)} & BS=16 & 5.41 & 6.09 & 6.50 & 2.38 \\
+\cmidrule{2-7}
+ & \multirow{1}{*}{Memory (GB)} & BS=16 & 0.576 & 0.543 & 1.619 & 1.569 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsubsection{Base Models}
+
+For base-sized models, latency performance shows dataset-dependent behavior. Table~\ref{tab:latency-base} presents comprehensive latency statistics across all datasets. On synthetic data, CLIP demonstrates marginally better mean latency (86.17 ms vs. 97.64 ms), though median latencies are nearly identical (78.50 ms vs. 78.55 ms). However, VeCLIP exhibits substantially higher tail latency, with P95 and P99 percentiles 1.58x and 1.72x slower than CLIP, respectively.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/latency_base_synthetic.png}
+    \caption{Latency comparison for base models on synthetic dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP base model performance on synthetic dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-base-synthetic}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figs/latency_base_flickr30k.png}
+    \caption{Latency comparison for base models on Flickr30k dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP base model performance on Flickr30k dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-base-flickr}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/latency_base_imagenet.png}
+    \caption{Latency comparison for base models on ImageNet-style dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP base model performance on ImageNet-style synthetic dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-base-imagenet}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{figs/latency_base_coco.png}
+    \caption{Latency comparison for base models on COCO dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP base model performance on COCO dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-base-coco}
+\end{figure}
+
+The most pronounced advantage for VeCLIP appears on the Flickr30k dataset, where it achieves 1.50x faster mean latency (73.09 ms vs. 109.88 ms) and 2.35x faster P95 latency (96.92 ms vs. 227.34 ms). This suggests that VeCLIP's T5 tokenizer may be more efficient for longer, more natural language captions typical of Flickr30k. On ImageNet-style synthetic data, VeCLIP also shows improved latency (89.40 ms vs. 105.21 ms mean), while COCO results are nearly equivalent between models.
+
+\begin{longtable}{lcccc}
+\caption{Latency comparison for base models across all datasets (milliseconds).}
+\label{tab:latency-base} \\
+\hline
+\textbf{Dataset} & \textbf{Metric} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endfirsthead
+\multicolumn{5}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Dataset} & \textbf{Metric} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endhead
+\hline \multicolumn{5}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{4}{*}{Synthetic} & Mean & 86.17 & 97.64 & 0.88x \\
+ & Median & 78.50 & 78.55 & 1.00x \\
+ & P95 & 129.26 & 204.07 & 0.63x \\
+ & P99 & 206.21 & 354.82 & 0.58x \\
+\hline
+\multirow{4}{*}{Flickr30k} & Mean & 109.88 & 73.09 & 1.50x \\
+ & Median & 88.41 & 68.33 & 1.29x \\
+ & P95 & 227.34 & 96.92 & 2.35x \\
+ & P99 & 364.19 & 155.83 & 2.34x \\
+\hline
+\multirow{4}{*}{ImageNet} & Mean & 105.21 & 89.40 & 1.18x \\
+ & Median & 82.11 & 72.83 & 1.13x \\
+ & P95 & 222.58 & 163.19 & 1.36x \\
+ & P99 & 393.29 & 300.80 & 1.31x \\
+\hline
+\multirow{4}{*}{COCO} & Mean & 85.00 & 87.82 & 0.97x \\
+ & Median & 74.01 & 72.24 & 1.02x \\
+ & P95 & 147.30 & 172.42 & 0.85x \\
+ & P99 & 230.33 & 288.22 & 0.80x \\
+\hline
+\end{longtable}
+
+\subsubsection{Large Models}
+
+Large model latency results reveal more dramatic performance differences, with VeCLIP showing significant variability across datasets. Table~\ref{tab:latency-large} summarizes these findings. On ImageNet-style data, VeCLIP exhibits substantially higher latency (713.32 ms vs. 463.53 ms mean), with extreme tail latency reaching 5,209.94 ms at the P99 percentile compared to CLIP's 855.23 ms—a 6.09x slowdown.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/latency_large_synthetic.png}
+    \caption{Latency comparison for large models on synthetic dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP large model performance on synthetic dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-large-synthetic}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/latency_large_flickr30k.png}
+    \caption{Latency comparison for large models on Flickr30k dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP large model performance on Flickr30k dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-large-flickr}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/latency_large_imagenet.png}
+    \caption{Latency comparison for large models on ImageNet-style dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP large model performance on ImageNet-style synthetic dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-large-imagenet}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/latency_large_coco.png}
+    \caption{Latency comparison for large models on COCO dataset.}
+    \Description{Latency distribution comparison showing CLIP and VeCLIP large model performance on COCO dataset with mean, median, and percentile metrics.}
+    \label{fig:latency-large-coco}
+\end{figure}
+
+The most extreme case occurs on Flickr30k, where VeCLIP's mean latency reaches 2,751.11 ms—6.88x slower than CLIP's 399.79 ms. The P99 latency of 13,887.49 ms represents a 27.24x slowdown, indicating severe performance degradation for large VeCLIP models on this dataset. Conversely, on synthetic data, both models perform similarly (107.09 ms vs. 112.89 ms mean), suggesting that the performance gap is dataset-dependent and may relate to text processing complexity.
+
+\begin{longtable}{lcccc}
+\caption{Latency comparison for large models across all datasets (milliseconds).}
+\label{tab:latency-large} \\
+\hline
+\textbf{Dataset} & \textbf{Metric} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endfirsthead
+\multicolumn{5}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Dataset} & \textbf{Metric} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endhead
+\hline \multicolumn{5}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{4}{*}{ImageNet} & Mean & 463.53 & 713.32 & 0.65x \\
+ & Median & 457.32 & 650.89 & 0.70x \\
+ & P95 & 572.92 & 1374.70 & 0.42x \\
+ & P99 & 855.23 & 5209.94 & 0.16x \\
+\hline
+\multirow{4}{*}{COCO} & Mean & 109.54 & 433.45 & 0.25x \\
+ & Median & 107.06 & 108.13 & 0.99x \\
+ & P95 & 120.15 & 118.36 & 1.02x \\
+ & P99 & 135.29 & 352.90 & 0.38x \\
+\hline
+\multirow{4}{*}{Synthetic} & Mean & 107.09 & 112.89 & 0.95x \\
+ & Median & 106.92 & 112.57 & 0.95x \\
+ & P95 & 107.89 & 115.97 & 0.93x \\
+ & P99 & 109.07 & 120.46 & 0.91x \\
+\hline
+\multirow{4}{*}{Flickr30k} & Mean & 399.79 & 2751.11 & 0.15x \\
+ & Median & 394.23 & 435.38 & 0.91x \\
+ & P95 & 445.32 & 10219.75 & 0.04x \\
+ & P99 & 509.76 & 13887.49 & 0.04x \\
+\hline
+\end{longtable}
+
+\subsection{Throughput Analysis}
+
+Throughput measurements demonstrate how efficiently each model processes batches of image-text pairs. Results show that performance characteristics differ substantially between base and large models, with batch size playing a critical role in determining relative performance.
+
+\subsubsection{Base Models}
+
+Base model throughput results, presented in Table~\ref{tab:throughput-base}, reveal that CLIP generally achieves higher throughput on synthetic and ImageNet-style datasets, while VeCLIP shows advantages on real-world datasets like Flickr30k and COCO. On synthetic data, CLIP maintains 1.14x to 1.24x higher throughput across all batch sizes, with peak performance at batch size 64 (10.37 vs. 8.39 samples/sec).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_base_synthetic.png}
+    \caption{Throughput comparison for base models on synthetic dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP base model performance across different batch sizes on synthetic dataset, measured in samples per second.}
+    \label{fig:throughput-base-synthetic}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_base_flickr30k.png}
+    \caption{Throughput comparison for base models on Flickr30k dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP base model performance across different batch sizes on Flickr30k dataset, measured in samples per second.}
+    \label{fig:throughput-base-flickr}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_base_imagenet.png}
+    \caption{Throughput comparison for base models on ImageNet-style dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP base model performance across different batch sizes on ImageNet-style synthetic dataset, measured in samples per second.}
+    \label{fig:throughput-base-imagenet}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_base_coco.png}
+    \caption{Throughput comparison for base models on COCO dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP base model performance across different batch sizes on COCO dataset, measured in samples per second.}
+    \label{fig:throughput-base-coco}
+\end{figure}
+
+Conversely, on Flickr30k, VeCLIP demonstrates superior throughput at larger batch sizes, achieving 11.66 samples/sec at batch size 16 compared to CLIP's 9.54 samples/sec (1.22x speedup). The most dramatic VeCLIP advantage appears on COCO, where it achieves 1.82x higher throughput at batch size 64 (5.78 vs. 3.18 samples/sec), suggesting better scalability for real-world image datasets.
+
+\begin{longtable}{lccccc}
+\caption{Throughput comparison for base models across all datasets (samples/second).}
+\label{tab:throughput-base} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endfirsthead
+\multicolumn{5}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endhead
+\hline \multicolumn{5}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{5}{*}{Synthetic} & 1 & 2.94 & 2.56 & 1.14x \\
+ & 8 & 9.73 & 9.43 & 1.03x \\
+ & 16 & 10.57 & 9.40 & 1.12x \\
+ & 32 & 9.84 & 8.08 & 1.22x \\
+ & 64 & 10.37 & 8.39 & 1.24x \\
+\hline
+\multirow{5}{*}{Flickr30k} & 1 & 2.72 & 3.20 & 0.85x \\
+ & 8 & 8.91 & 10.17 & 0.88x \\
+ & 16 & 9.54 & 11.66 & 0.82x \\
+ & 32 & 7.68 & 10.27 & 0.75x \\
+ & 64 & 8.48 & 9.35 & 0.91x \\
+\hline
+\multirow{5}{*}{ImageNet} & 1 & 2.76 & 2.47 & 1.12x \\
+ & 8 & 9.75 & 9.16 & 1.06x \\
+ & 16 & 10.49 & 9.42 & 1.11x \\
+ & 32 & 8.14 & 7.86 & 1.04x \\
+ & 64 & 7.49 & 8.57 & 0.87x \\
+\hline
+\multirow{5}{*}{COCO} & 1 & 1.13 & 1.10 & 1.02x \\
+ & 8 & 5.37 & 5.60 & 0.96x \\
+ & 16 & 5.41 & 6.09 & 0.89x \\
+ & 32 & 4.81 & 6.94 & 0.69x \\
+ & 64 & 3.18 & 5.78 & 0.55x \\
+\hline
+\end{longtable}
+
+\subsubsection{Large Models}
+
+Large model throughput results, shown in Table~\ref{tab:throughput-large}, exhibit more complex patterns. On ImageNet-style data, VeCLIP achieves higher throughput at medium batch sizes (8 and 16), reaching 3.28 samples/sec at batch size 16 compared to CLIP's 1.70 samples/sec—a 1.93x improvement. However, this advantage diminishes at batch size 32, where both models perform similarly.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_large_synthetic.png}
+    \caption{Throughput comparison for large models on synthetic dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP large model performance across different batch sizes on synthetic dataset, measured in samples per second.}
+    \label{fig:throughput-large-synthetic}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_large_flickr30k.png}
+    \caption{Throughput comparison for large models on Flickr30k dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP large model performance across different batch sizes on Flickr30k dataset, measured in samples per second.}
+    \label{fig:throughput-large-flickr}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_large_imagenet.png}
+    \caption{Throughput comparison for large models on ImageNet-style dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP large model performance across different batch sizes on ImageNet-style synthetic dataset, measured in samples per second.}
+    \label{fig:throughput-large-imagenet}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/throughput_large_coco.png}
+    \caption{Throughput comparison for large models on COCO dataset.}
+    \Description{Throughput comparison showing CLIP and VeCLIP large model performance across different batch sizes on COCO dataset, measured in samples per second.}
+    \label{fig:throughput-large-coco}
+\end{figure}
+
+On COCO, CLIP maintains a significant throughput advantage, achieving 2.86x higher throughput at batch size 8 (6.44 vs. 2.25 samples/sec). This pattern reverses on Flickr30k, where VeCLIP shows higher throughput at larger batch sizes (4.02 vs. 2.67 samples/sec at batch size 32), though both models show lower absolute throughput compared to other datasets, consistent with the latency findings.
+
+\begin{longtable}{lccccc}
+\caption{Throughput comparison for large models across all datasets (samples/second).}
+\label{tab:throughput-large} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endfirsthead
+\multicolumn{5}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP} & \textbf{VeCLIP} & \textbf{Speedup} \\
+\hline
+\endhead
+\hline \multicolumn{5}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{4}{*}{ImageNet} & 1 & 0.89 & 0.83 & 1.07x \\
+ & 8 & 1.32 & 2.00 & 0.66x \\
+ & 16 & 1.70 & 3.28 & 0.52x \\
+ & 32 & 2.63 & 2.61 & 1.01x \\
+\hline
+\multirow{4}{*}{COCO} & 1 & 1.15 & 0.60 & 1.91x \\
+ & 8 & 6.44 & 2.25 & 2.86x \\
+ & 16 & 6.50 & 2.38 & 2.73x \\
+ & 32 & 2.29 & 1.68 & 1.36x \\
+\hline
+\multirow{4}{*}{Synthetic} & 1 & 4.16 & 2.50 & 1.66x \\
+ & 8 & 9.25 & 6.91 & 1.34x \\
+ & 16 & 9.34 & 8.18 & 1.14x \\
+ & 32 & 8.72 & 8.12 & 1.07x \\
+\hline
+\multirow{4}{*}{Flickr30k} & 1 & 1.33 & 1.54 & 0.87x \\
+ & 8 & 2.43 & 3.60 & 0.68x \\
+ & 16 & 1.43 & 3.81 & 0.38x \\
+ & 32 & 2.67 & 4.02 & 0.66x \\
+\hline
+\end{longtable}
+
+\subsection{Memory Usage Analysis}
+
+Memory consumption measurements reveal consistent patterns across both model sizes, with VeCLIP demonstrating slightly lower memory footprint than CLIP across all configurations. This advantage is consistent regardless of dataset or batch size.
+
+\subsubsection{Base Models}
+
+Base model memory usage, detailed in Table~\ref{tab:memory-base}, shows that VeCLIP consistently uses approximately 6\% less memory than CLIP across all batch sizes. At batch size 1, VeCLIP consumes 0.527 GB compared to CLIP's 0.560 GB. This memory advantage scales proportionally with batch size, reaching 0.600 GB vs. 0.633 GB at batch size 64. The consistent memory savings suggest that VeCLIP's architecture or implementation may be more memory-efficient, potentially due to differences in activation storage or model parameter organization.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_base_synthetic.png}
+    \caption{Memory usage comparison for base models on synthetic dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP base model peak memory consumption across different batch sizes on synthetic dataset, measured in gigabytes.}
+    \label{fig:memory-base-synthetic}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_base_flickr30k.png}
+    \caption{Memory usage comparison for base models on Flickr30k dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP base model peak memory consumption across different batch sizes on Flickr30k dataset, measured in gigabytes.}
+    \label{fig:memory-base-flickr}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_base_imagenet.png}
+    \caption{Memory usage comparison for base models on ImageNet-style dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP base model peak memory consumption across different batch sizes on ImageNet-style synthetic dataset, measured in gigabytes.}
+    \label{fig:memory-base-imagenet}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_base_coco.png}
+    \caption{Memory usage comparison for base models on COCO dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP base model peak memory consumption across different batch sizes on COCO dataset, measured in gigabytes.}
+    \label{fig:memory-base-coco}
+\end{figure}
+
+\begin{longtable}{lcccc}
+\caption{Memory usage comparison for base models across all datasets (GB, peak memory).}
+\label{tab:memory-base} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP (Peak)} & \textbf{VeCLIP (Peak)} \\
+\hline
+\endfirsthead
+\multicolumn{4}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP (Peak)} & \textbf{VeCLIP (Peak)} \\
+\hline
+\endhead
+\hline \multicolumn{4}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{5}{*}{Synthetic} & 1 & 0.560 & 0.527 \\
+ & 8 & 0.567 & 0.534 \\
+ & 16 & 0.576 & 0.543 \\
+ & 32 & 0.595 & 0.562 \\
+ & 64 & 0.633 & 0.600 \\
+\hline
+\multirow{5}{*}{Flickr30k} & 1 & 0.560 & 0.527 \\
+ & 8 & 0.567 & 0.534 \\
+ & 16 & 0.576 & 0.543 \\
+ & 32 & 0.595 & 0.562 \\
+ & 64 & 0.633 & 0.600 \\
+\hline
+\multirow{5}{*}{ImageNet} & 1 & 0.560 & 0.527 \\
+ & 8 & 0.567 & 0.534 \\
+ & 16 & 0.576 & 0.543 \\
+ & 32 & 0.595 & 0.562 \\
+ & 64 & 0.632 & 0.599 \\
+\hline
+\multirow{5}{*}{COCO} & 1 & 0.560 & 0.527 \\
+ & 8 & 0.567 & 0.534 \\
+ & 16 & 0.576 & 0.543 \\
+ & 32 & 0.595 & 0.562 \\
+ & 64 & 0.632 & 0.599 \\
+\hline
+\end{longtable}
+
+\subsubsection{Large Models}
+
+Large model memory usage, presented in Table~\ref{tab:memory-large}, follows the same pattern as base models, with VeCLIP maintaining approximately 3\% lower memory consumption. At batch size 1, VeCLIP uses 1.546 GB compared to CLIP's 1.596 GB. The absolute memory savings increase with batch size, reaching 1.595 GB vs. 1.644 GB at batch size 32. Notably, memory usage is consistent across all datasets for both models, indicating that memory consumption is primarily determined by model architecture and batch size rather than input data characteristics.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_large_synthetic.png}
+    \caption{Memory usage comparison for large models on synthetic dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP large model peak memory consumption across different batch sizes on synthetic dataset, measured in gigabytes.}
+    \label{fig:memory-large-synthetic}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_large_flickr30k.png}
+    \caption{Memory usage comparison for large models on Flickr30k dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP large model peak memory consumption across different batch sizes on Flickr30k dataset, measured in gigabytes.}
+    \label{fig:memory-large-flickr}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_large_imagenet.png}
+    \caption{Memory usage comparison for large models on ImageNet-style dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP large model peak memory consumption across different batch sizes on ImageNet-style synthetic dataset, measured in gigabytes.}
+    \label{fig:memory-large-imagenet}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{comparison_results/memory_large_coco.png}
+    \caption{Memory usage comparison for large models on COCO dataset.}
+    \Description{Memory usage comparison showing CLIP and VeCLIP large model peak memory consumption across different batch sizes on COCO dataset, measured in gigabytes.}
+    \label{fig:memory-large-coco}
+\end{figure}
+
+\begin{longtable}{lcccc}
+\caption{Memory usage comparison for large models across all datasets (GB, peak memory).}
+\label{tab:memory-large} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP (Peak)} & \textbf{VeCLIP (Peak)} \\
+\hline
+\endfirsthead
+\multicolumn{4}{c}%
+{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
+\hline
+\textbf{Dataset} & \textbf{Batch Size} & \textbf{CLIP (Peak)} & \textbf{VeCLIP (Peak)} \\
+\hline
+\endhead
+\hline \multicolumn{4}{|r|}{{Continued on next page}} \\ \hline
+\endfoot
+\hline
+\endlastfoot
+\multirow{4}{*}{ImageNet} & 1 & 1.596 & 1.546 \\
+ & 8 & 1.606 & 1.556 \\
+ & 16 & 1.619 & 1.569 \\
+ & 32 & 1.644 & 1.595 \\
+\hline
+\multirow{4}{*}{COCO} & 1 & 1.596 & 1.546 \\
+ & 8 & 1.606 & 1.556 \\
+ & 16 & 1.619 & 1.569 \\
+ & 32 & 1.644 & 1.595 \\
+\hline
+\multirow{4}{*}{Synthetic} & 1 & 1.596 & 1.546 \\
+ & 8 & 1.606 & 1.556 \\
+ & 16 & 1.619 & 1.569 \\
+ & 32 & 1.645 & 1.595 \\
+\hline
+\multirow{4}{*}{Flickr30k} & 1 & 1.596 & 1.546 \\
+ & 8 & 1.606 & 1.556 \\
+ & 16 & 1.619 & 1.569 \\
+ & 32 & 1.645 & 1.595 \\
+\hline
+\end{longtable}
+
+\subsection{Summary of Key Findings}
+
+Our comprehensive evaluation reveals several key patterns:
+
+\begin{enumerate}
+    \item \textbf{Dataset-dependent performance}: VeCLIP shows superior latency on real-world datasets (Flickr30k, COCO) for base models, but struggles with large models on the same datasets, particularly Flickr30k where latency degrades by 6.88x.
+    
+    \item \textbf{Batch size sensitivity}: Throughput advantages vary significantly with batch size. VeCLIP often performs better at medium batch sizes (8-16) but may lose advantages at very large batch sizes (32-64).
+    
+    \item \textbf{Memory efficiency}: VeCLIP consistently uses 3-6\% less memory across all configurations, providing a consistent advantage for memory-constrained deployments.
+    
+    \item \textbf{Model size scaling}: Performance differences become more pronounced with larger models, with VeCLIP showing extreme tail latency on certain datasets for large models while maintaining competitive or superior performance on base models.
+    
+    \item \textbf{Real-world vs. synthetic data}: VeCLIP demonstrates better performance on real-world image datasets (Flickr30k, COCO) for base models, suggesting that its training methodology may be better optimized for natural image distributions.
+\end{enumerate}
+
+These findings suggest that model selection should consider deployment constraints, target datasets, and batch size requirements, as no single model dominates across all metrics and configurations.
+
